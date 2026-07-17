@@ -12,7 +12,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.publicjobslab</groupId>
+    <groupId>io.github.publicjobslab</groupId>
     <artifactId>identity-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
 
