@@ -1,22 +1,17 @@
 {
   "name": "Identity Service",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  "dockerComposeFile": "compose.yaml",
+  "service": "identity-service",
   "workspaceFolder": "/workspace",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
-  "forwardPorts": [8080],
+  "overrideCommand": true,
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [8081],
   "portsAttributes": {
-    "8080": {
+    "8081": {
       "label": "Identity Service",
       "onAutoForward": "notify"
     }
   },
-  "mounts": [
-    "source=public-jobs-lab-identity-maven-cache,target=/root/.m2,type=volume",
-    "source=public-jobs-lab-identity-target,target=/workspace/target,type=volume"
-  ],
   "customizations": {
     "vscode": {
       "extensions": [
