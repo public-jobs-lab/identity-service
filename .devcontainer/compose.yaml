@@ -1,0 +1,15 @@
+services:
+  identity-service:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    working_dir: /workspace
+    command: ./mvnw spring-boot:run
+    ports:
+      - "8081:8080"
+    volumes:
+      - ..:/workspace
+      - public-jobs-lab-identity-maven-cache:/root/.m2
+
+volumes:
+  public-jobs-lab-identity-maven-cache:

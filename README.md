@@ -55,27 +55,60 @@ Clonez le dépôt :
 
 ```bash
 git clone https://github.com/public-jobs-lab/identity-service.git
+cd identity-service
 ```
 
-### Visual Studio Code (optionnel)
+### Docker
 
-Le projet est compatible avec les **Dev Containers**.
+Le projet peut être démarré avec Docker, indépendamment de l’éditeur utilisé :
 
-1. Installer l'extension **Dev Containers**.
-2. Ouvrir le dépôt avec Visual Studio Code.
-3. Exécuter :
+```bash
+docker compose -f .devcontainer/compose.yaml up --build
+```
+
+L’API est ensuite accessible à l’adresse suivante :
+
+```text
+http://localhost:8081
+```
+
+Pour arrêter l’environnement :
+
+```bash
+docker compose -f .devcontainer/compose.yaml down
+```
+
+Les dépendances Maven et les fichiers générés dans `target` sont conservés dans des volumes Docker afin d’améliorer les performances entre les redémarrages.
+
+### Visual Studio Code
+
+Le projet est compatible avec les Dev Containers.
+
+1. Installez l’extension **Dev Containers**.
+2. Ouvrez le dépôt avec Visual Studio Code.
+3. Exécutez la commande :
 
 ```text
 Dev Containers: Rebuild and Reopen in Container
 ```
 
-L'environnement de développement sera automatiquement configuré.
+Le Dev Container s’appuie sur la même configuration Docker Compose que le démarrage Docker classique.
+
+Une fois le conteneur ouvert, démarrez l’application depuis le terminal intégré :
+
+```bash
+./mvnw spring-boot:run
+```
 
 ### Autres IDE
 
-Le projet reste indépendant de l'éditeur utilisé.
+Le projet reste indépendant de l’éditeur utilisé.
 
-Vous pouvez utiliser IntelliJ IDEA, Eclipse ou tout autre IDE Java compatible avec Docker.
+Vous pouvez utiliser IntelliJ IDEA, Eclipse ou tout autre IDE, à condition de disposer de Docker. L’environnement peut être lancé avec :
+
+```bash
+docker compose -f .devcontainer/compose.yaml up --build
+```
 
 ---
 
