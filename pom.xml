@@ -18,12 +18,27 @@
 
     <properties>
         <java.version>25</java.version>
+        <platform-http-starter.version>0.1.0</platform-http-starter.version>
     </properties>
+
+    <repositories>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/public-jobs-lab/platform-http-starter</url>
+        </repository>
+    </repositories>
 
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.publicjobslab</groupId>
+            <artifactId>platform-http-starter</artifactId>
+            <version>${platform-http-starter.version}</version>
         </dependency>
 
         <dependency>
