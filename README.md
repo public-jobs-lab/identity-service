@@ -49,6 +49,23 @@ Aucune installation locale de **Java** ou de **Maven** n'est nécessaire.
 
 ---
 
+## GitHub Packages
+
+Le projet utilise des dépendances publiées sur **GitHub Packages**.
+
+Avant d'ouvrir le Dev Container, créez les variables d'environnement suivantes sur votre machine :
+
+```text
+GITHUB_USERNAME=<your-github-username>
+GITHUB_TOKEN=<your-personal-access-token>
+```
+
+Le token GitHub doit disposer des autorisations permettant de télécharger les packages Maven.
+
+Le Dev Container configure automatiquement Maven à partir de ces variables.
+
+---
+
 ## Démarrage
 
 Clonez le dépôt :
