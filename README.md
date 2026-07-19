@@ -32,6 +32,7 @@ L'orchestration de l'ensemble des microservices est assurée par le dépôt **pl
     <img src="https://img.shields.io/badge/Spring_Boot-4.1-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot">
     <img src="https://img.shields.io/badge/Maven-3.9-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white" alt="Maven">
     <img src="https://img.shields.io/badge/Docker-Development-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+    <img src="https://img.shields.io/badge/gRPC-Protobuf-244C5A?style=for-the-badge&logo=grpc&logoColor=white" alt="gRPC">
 </p>
 
 ---
@@ -45,7 +46,7 @@ L'orchestration de l'ensemble des microservices est assurée par le dépôt **pl
 
 Le projet est totalement conteneurisé.
 
-Aucune installation locale de **Java** ou de **Maven** n'est nécessaire.
+Aucune installation locale de **Java**, **Maven**, **gRPC** ou de tout autre outil de développement n'est nécessaire.
 
 ---
 
@@ -53,7 +54,7 @@ Aucune installation locale de **Java** ou de **Maven** n'est nécessaire.
 
 Le projet utilise des dépendances publiées sur **GitHub Packages**.
 
-Avant d'ouvrir le Dev Container, créez les variables d'environnement suivantes sur votre machine :
+Avant de démarrer l'environnement de développement, créez les variables d'environnement suivantes sur votre machine :
 
 ```text
 GITHUB_USERNAME=<your-github-username>
@@ -62,7 +63,7 @@ GITHUB_TOKEN=<your-personal-access-token>
 
 Le token GitHub doit disposer des autorisations permettant de télécharger les packages Maven.
 
-Le Dev Container configure automatiquement Maven à partir de ces variables.
+L'environnement configure automatiquement Maven à partir de ces variables.
 
 ---
 
@@ -75,57 +76,57 @@ git clone https://github.com/public-jobs-lab/identity-service.git
 cd identity-service
 ```
 
-### Docker
+### Environnement de développement
 
-Le projet peut être démarré avec Docker, indépendamment de l’éditeur utilisé :
+Le projet fournit un environnement de développement entièrement conteneurisé basé sur Docker.
+
+Il peut être utilisé avec n'importe quel IDE compatible avec les Dev Containers ou directement en ligne de commande.
+
+Démarrez l'environnement :
 
 ```bash
 docker compose -f .devcontainer/compose.yaml up --build
 ```
 
-L’API est ensuite accessible à l’adresse suivante :
+Une fois le conteneur démarré, lancez l'application :
 
-```text
-http://localhost:8081
+```bash
+mvn spring-boot:run
 ```
 
-Pour arrêter l’environnement :
+Pour arrêter l'environnement :
 
 ```bash
 docker compose -f .devcontainer/compose.yaml down
 ```
 
-Les dépendances Maven et les fichiers générés dans `target` sont conservés dans des volumes Docker afin d’améliorer les performances entre les redémarrages.
+Les dépendances Maven ainsi que le dossier `target` sont conservés dans des volumes Docker afin d'améliorer les performances entre les redémarrages.
 
-### Visual Studio Code
+---
 
-Le projet est compatible avec les Dev Containers.
+## Accès aux services
 
-1. Installez l’extension **Dev Containers**.
-2. Ouvrez le dépôt avec Visual Studio Code.
-3. Exécutez la commande :
+Une fois l'application démarrée :
+
+### API HTTP
 
 ```text
-Dev Containers: Rebuild and Reopen in Container
+http://localhost:8081
 ```
 
-Le Dev Container s’appuie sur la même configuration Docker Compose que le démarrage Docker classique.
+### Serveur gRPC
 
-Une fois le conteneur ouvert, démarrez l’application depuis le terminal intégré :
-
-```bash
-./mvnw spring-boot:run
+```text
+localhost:9090
 ```
 
-### Autres IDE
+Les contrats Protobuf sont disponibles dans :
 
-Le projet reste indépendant de l’éditeur utilisé.
-
-Vous pouvez utiliser IntelliJ IDEA, Eclipse ou tout autre IDE, à condition de disposer de Docker. L’environnement peut être lancé avec :
-
-```bash
-docker compose -f .devcontainer/compose.yaml up --build
+```text
+src/main/proto/
 ```
+
+L'environnement de développement fournit également l'outil `grpcurl` permettant de tester les services gRPC.
 
 ---
 
@@ -142,10 +143,14 @@ mvn --version
 ```
 
 ```bash
+grpcurl --version
+```
+
+```bash
 mvn test
 ```
 
-Si les tests passent, l'environnement est correctement configuré.
+Si ces commandes s'exécutent correctement, l'environnement est prêt pour le développement.
 
 ---
 
