@@ -3,13 +3,57 @@ services:
     build:
       context: ..
       dockerfile: .devcontainer/Dockerfile
+
     working_dir: /workspace
-    command: ./mvnw spring-boot:run
+    command: sleep infinity
+
     ports:
-      - "8081:8080"
+      - "${IDENTITY_HTTP_HOST_PORT}:8080"
+
     volumes:
       - ..:/workspace
       - public-jobs-lab-identity-maven-cache:/root/.m2
 
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17-alpine
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    volumes:
+      - public-jobs-lab-identity-postgres-data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminer:
+    image: adminer:latest
+
+    ports:
+      - "${ADMINER_HOST_PORT}:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   public-jobs-lab-identity-maven-cache:
+  public-jobs-lab-identity-postgres-data:

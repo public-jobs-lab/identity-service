@@ -3,15 +3,8 @@
   "dockerComposeFile": "compose.yaml",
   "service": "identity-service",
   "workspaceFolder": "/workspace",
-  "overrideCommand": true,
+  "overrideCommand": false,
   "shutdownAction": "stopCompose",
-  "forwardPorts": [8081],
-  "portsAttributes": {
-    "8081": {
-      "label": "Identity Service",
-      "onAutoForward": "notify"
-    }
-  },
   "remoteEnv": {
     "GITHUB_USERNAME": "${localEnv:GITHUB_USERNAME}",
     "GITHUB_TOKEN": "${localEnv:GITHUB_TOKEN}"
@@ -20,7 +13,8 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "vscjava.vscode-java-pack"
+        "vscjava.vscode-java-pack",
+        "drblury.protobuf-vsc"
       ]
     }
   }
